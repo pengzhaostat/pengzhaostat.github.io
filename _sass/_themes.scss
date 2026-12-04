@@ -4,18 +4,19 @@
 // that reads them (navbar background, borders, cards, footer, callout blocks).
 //
 // Values below are the al_folio_core defaults, with ONLY the accent tokens
-// changed from the stock purple to a saturated reference blue:
+// changed from the stock purple to University of Delaware blue (#00539F) in the
+// light palette and a light blue in the dark palette:
 //   --global-theme-color / --global-hover-color (both palettes) and the light
 //   --global-code-bg-color tint. Keep the rest in sync if the gem changes.
 
 :root {
   color-scheme: light;
   --global-bg-color: #ffffff;
-  --global-code-bg-color: rgba(0, 0, 255, 0.06); // accent tint (was purple)
+  --global-code-bg-color: rgba(0, 83, 159, 0.06); // accent tint (was purple)
   --global-text-color: #000000;
   --global-text-color-light: #828282;
-  --global-theme-color: #0000ff; // ACCENT: exact reference blue
-  --global-hover-color: #0000cc; // ACCENT hover: darker blue
+  --global-theme-color: #00539f; // ACCENT: University of Delaware blue
+  --global-hover-color: #003e77; // ACCENT hover: darker UD blue
   --global-hover-text-color: #ffffff;
   --global-footer-bg-color: #1c1c1d;
   --global-footer-text-color: #e8e8e8;
@@ -73,4 +74,21 @@ html[data-theme="dark"] {
   --global-danger-block-bg: #600;
   --global-danger-block-text: #ffb9b9;
   --global-danger-block-title: #ffe0e0;
+}
+
+// Typography (not a theme token): regular-weight body text instead of the
+// theme's Roboto Light; headings keep the theme's light weight. The theme sets
+// publication titles and the active nav link to `bolder`, which would jump to
+// 700 once the body is 400, so pin them. The `html` prefix raises specificity
+// because this file compiles at the top of main.css, before the theme's rules.
+body {
+  font-weight: 400;
+}
+
+html .publications ol.bibliography li .title {
+  font-weight: 500;
+}
+
+html .navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 400;
 }

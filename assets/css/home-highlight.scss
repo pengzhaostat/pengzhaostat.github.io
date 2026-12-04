@@ -21,3 +21,17 @@
     padding: 0.85rem 0.9rem;
   }
 }
+
+// Subtitle line under the name
+.post-header .desc {
+  font-size: 1.15rem;
+}
+
+// Contact lines under the photo: body font (the theme uses monospace), one line each
+.profile .more-info {
+  font-family: inherit;
+}
+
+.profile .more-info p {
+  display: block;
+}
