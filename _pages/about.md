@@ -2,14 +2,13 @@
 layout: about
 title: About
 permalink: /
-subtitle: Assistant Professor of Statistics, University of Delaware
 
 profile:
   align: right
   image: peng_zhao.jpg
   image_circular: false
   more_info: >
-    <p><a href="mailto:pzhao@udel.edu">pzhao@udel.edu</a></p>
+    <p>pzhao [at] udel [dot] edu</p>
     <p>214 Townsend Hall, Newark, DE 19716</p>
 
 selected_papers: true

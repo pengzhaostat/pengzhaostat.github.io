@@ -128,6 +128,6 @@ Many modern datasets describe relationships rather than independent observations
 
 ## Fine-tuning and evaluating machine-learning models
 
-With my Ph.D. student [Nischal Subedi](https://nischal1011.github.io/) and Cencheng Shen, I also work on statistical questions in fine-tuning and evaluating machine-learning models. One paper shows that the starting subspace of a LoRA adapter matters most when labeled data are scarce relative to the representation dimension, and uses a spiked-covariance analysis to describe when that subspace can be estimated stably ([NeurIPS 2026](https://arxiv.org/abs/2611.23428)). Another audits the recall of named entity recognition systems by sampling representative sentences (AAAI 2027).
+I also work on statistical questions in fine-tuning and evaluating machine-learning models. One paper shows that the starting subspace of a LoRA adapter matters most when labeled data are scarce relative to the representation dimension, and uses a spiked-covariance analysis to describe when that subspace can be estimated stably ([NeurIPS 2026](https://arxiv.org/abs/2611.23428)). Another audits the recall of named entity recognition systems by sampling representative sentences (AAAI 2027).
 
 <script src="{{ '/assets/js/research-highlight.js' | relative_url }}" defer></script>
