@@ -4,7 +4,14 @@ module PengZhaoSiteLabels
   REPLACEMENTS = {
     '>news</a>' => '>News</a>',
     '>selected publications</a>' => '>Selected Publications</a>',
-    '<span class="nav-link">ctrl k ' => '<span class="nav-link">'
+    '<span class="nav-link">ctrl k ' => '<span class="nav-link">',
+    # Readable names for the social icons and the profile photo (screen readers announce these)
+    'title="Cv pdf"' => 'title="CV (PDF)"',
+    'title="Github username"' => 'title="GitHub"',
+    'title="Linkedin username"' => 'title="LinkedIn"',
+    'title="Orcid id"' => 'title="ORCID"',
+    'title="Scholar userid"' => 'title="Google Scholar"',
+    'alt="peng_zhao.jpg"' => 'alt="Peng Zhao"'
   }.freeze
 
   def self.apply(html)
