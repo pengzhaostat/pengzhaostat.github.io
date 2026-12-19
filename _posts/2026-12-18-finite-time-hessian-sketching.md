@@ -19,7 +19,7 @@ giscus_comments: false
 
 <link rel="stylesheet" href="{{ '/assets/css/blog-post.css' | relative_url }}">
 
-[ICLR 2027 entry]({{ '/publications/' | relative_url }}#subedi2027finite) · [Code](https://github.com/pengzhaostat/finite-time-hessian-sketching) · [PDF of this post]({{ '/assets/pdf/finite-time-hessian-sketching-blog.pdf' | relative_url }})
+[ICLR 2027 entry]({{ '/publications/' | relative_url }}#subedi2027finite) · [Code](https://github.com/pengzhaostat/finite-time-hessian-sketching)
 
 In distributed Hessian sketching, each worker uses an independent sketch of the Hessian to compute an approximate Newton direction. The server averages these directions.
 
