@@ -1,0 +1,257 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Debiasing Hessian Sketches with Finite-Time Gradient Flow | Peng Zhao </title> <meta name="author" content="Peng Zhao"> <meta name="description" content="Why averaging leaves a directional bias in small Hessian sketches and how finite-time filtering reduces the loss from second to fourth order under a spectral separation condition."> <meta name="keywords" content="High-dimensional statistics; implicit/algorithmic regularization; deattenuation and anti-shrinkage; network/graph data analysis; multivariate statistics; negative-shifted gradient descent"> <meta property="og:site_name" content="Peng Zhao"> <meta property="og:type" content="article"> <meta property="og:title" content="Peng Zhao | Debiasing Hessian Sketches with Finite-Time Gradient Flow"> <meta property="og:url" content="https://pengzhaostat.github.io/blog/2026/finite-time-hessian-sketching/"> <meta property="og:description" content="Why averaging leaves a directional bias in small Hessian sketches and how finite-time filtering reduces the loss from second to fourth order under a spectral separation condition."> <meta property="og:image" content="/assets/img/peng_zhao.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Debiasing Hessian Sketches with Finite-Time Gradient Flow"> <meta name="twitter:description" content="Why averaging leaves a directional bias in small Hessian sketches and how finite-time filtering reduces the loss from second to fourth order under a spectral separation condition."> <meta name="twitter:image" content="/assets/img/peng_zhao.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Peng Zhao"
+        },
+        "url": "https://pengzhaostat.github.io/blog/2026/finite-time-hessian-sketching/",
+        "@type": "BlogPosting",
+        "description": "Why averaging leaves a directional bias in small Hessian sketches and how finite-time filtering reduces the loss from second to fourth order under a spectral separation condition.",
+        "headline": "Debiasing Hessian Sketches with Finite-Time Gradient Flow",
+        
+        "sameAs": [null,"https://github.com/pengzhaostat","https://www.linkedin.com/in/peng-zhao-289098111","https://x.com/PengZhao1155881","https://www.alphaxiv.org/@peng-zhao-2","https://orcid.org/0000-0001-7043-0389","https://scholar.google.com/citations?user=eZD-yZUAAAAJ"],
+        
+        "name": "Peng Zhao",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 1050px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%CE%A3&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://pengzhaostat.github.io/blog/2026/finite-time-hessian-sketching/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Peng Zhao </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/students/">Students &amp; Mentees </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">Teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Debiasing Hessian Sketches with Finite-Time Gradient Flow</h1> <p class="post-meta"> Created on December 19, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/statistics"> <i class="fa-solid fa-hashtag fa-sm"></i> statistics</a>   <a href="/blog/tag/machine-learning"> <i class="fa-solid fa-hashtag fa-sm"></i> machine-learning</a>   <a href="/blog/tag/optimization"> <i class="fa-solid fa-hashtag fa-sm"></i> optimization</a>   <a href="/blog/tag/random-matrix-theory"> <i class="fa-solid fa-hashtag fa-sm"></i> random-matrix-theory</a>   <a href="/blog/tag/spectral-regularization"> <i class="fa-solid fa-hashtag fa-sm"></i> spectral-regularization</a>   <a href="/blog/tag/anti-shrinkage"> <i class="fa-solid fa-hashtag fa-sm"></i> anti-shrinkage</a>   <a href="/blog/tag/hessian-sketching"> <i class="fa-solid fa-hashtag fa-sm"></i> hessian-sketching</a>   ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <link rel="stylesheet" href="/assets/css/blog-post.css"> <p><a href="/publications/#subedi2027finite">ICLR 2027 entry</a> · <a href="https://github.com/pengzhaostat/finite-time-hessian-sketching" rel="external nofollow noopener" target="_blank">Code</a> · <a href="/assets/pdf/finite-time-hessian-sketching-blog.pdf">PDF of this post</a></p> <p>In distributed Hessian sketching, each worker uses an independent sketch of the Hessian to compute an approximate Newton direction. The server averages these directions.</p> <p>Averaging reduces variance. But the expected direction is the same whether we have one worker or a thousand. Any systematic error introduced by a small sketch persists.</p> <p>In our ICLR 2027 paper, <em>Finite-Time Hessian Sketching Below the Effective-Dimension Threshold</em>, Nischal Subedi, Iryna Snahoshchenko and I study how to correct this bias when memory limits the sketch size on each worker.</p> <p><strong>Below a critical sketch size, finite-time gradient flow gives a better mean direction than any stable shifted inverse</strong> whenever the limiting Newton energy spans more than one eigenvalue. With additional spectral separation, one shift and one stopping time reduce the loss from second to fourth order, up to logarithmic factors.</p> <h2 id="two-thresholds-for-the-sketch-size">Two thresholds for the sketch size</h2> <p>Let \(H\) be the Hessian of the loss, \(\lambda&gt;0\) the regularization parameter, and \(g\) the gradient of the regularized objective. The Newton direction is \(d_\star=(H+\lambda I)^{-1}g\). Each worker draws an \(m\times d\) matrix \(S\) with independent \(N(0,1/m)\) entries and computes</p> <div class="blog-equation"> \[ D=S^\top(SHS^\top+\alpha I)^{-1}Sg. \] </div> <p>The worker can adjust its local regularization to compensate for sketching bias. This is the basis of debiasing methods developed by <a href="https://arxiv.org/abs/2007.01327" rel="external nofollow noopener" target="_blank">Dereziński et al.</a> and <a href="https://arxiv.org/abs/2410.01374" rel="external nofollow noopener" target="_blank">Romanov et al.</a>.</p> <p>A stable shift keeps the shifted sketched Hessian positive definite with a margin. For negative shifts, we use a positive fallback if a finite sketch violates this condition.</p> <p>As \(d\) and \(m\) grow proportionally, a result of <a href="https://arxiv.org/abs/2211.03751" rel="external nofollow noopener" target="_blank">LeJeune et al.</a> relates the local shift \(\alpha\) to the effective regularization \(\kappa\) of the limiting mean inverse \((H+\kappa I)^{-1}\). Writing \(h_i\) for the eigenvalues of \(H\), define</p> <div class="blog-equation"> \[ d_k(u)=\sum_i\left(\frac{h_i}{h_i+u}\right)^k. \] </div> <p>The shift map and its derivative are</p> <div class="blog-equation"> \[ \alpha=\ell(\kappa)=\kappa\left(1-\frac{d_1(\kappa)}m\right), \quad \ell'(\kappa)=1-\frac{d_2(\kappa)}m. \] </div> <p>These expressions give two distinct thresholds. Below the effective dimension \(d_1(\lambda)\), recovering \(\kappa=\lambda\) requires a negative shift. Below \(d_2(\lambda)\), even a stable negative shift cannot recover it.</p> <p>The reason is that the stable inverse follows the increasing branch of \(\ell\). This branch starts at the <em>fold</em> \(\mu_0\), defined by \(d_2(\mu_0)=m\). When \(m&lt;d_2(\lambda)\), every stable shift gives \(\kappa&gt;\mu_0&gt;\lambda\).</p> <h2 id="why-the-bias-affects-the-direction">Why the bias affects the direction</h2> <p>At eigenvalue \(h\), the mean sketched inverse multiplies the Newton coordinate by</p> <div class="blog-equation"> \[ r_\kappa(h)=\frac{h+\lambda}{h+\kappa}. \] </div> <p>When \(\kappa&gt;\lambda\), smaller eigenvalues receive more attenuation. A single step size cannot correct this.</p> <p>With response \(r\), the fraction of the quadratic gap left after the best step along the mean direction is</p> <div class="blog-equation"> \[ R_\infty=\frac{\operatorname{Var}_w(r)}{\mathbb E_w[r^2]}, \qquad w_i\propto\frac{g_i^2}{h_i+\lambda}. \] </div> <p>Here \(g_i\) is the gradient coordinate in the Hessian eigenbasis. Its weight \(w_i\) gives its share of the Newton decrease. When \(m&lt;d_2(\lambda)\), the limiting loss of \(r_{\mu_0}\) is the stable-inverse floor. It is positive if the limiting Newton energy spans several eigenvalues.</p> <h2 id="finite-time-improves-the-response-across-the-spectrum">Finite time improves the response across the spectrum</h2> <p>Finite-time Hessian sketching (FT) runs gradient flow on the shifted sketched quadratic from zero. At time \(t\), a sketched eigenvalue \(b\) receives the weight</p> <div class="blog-equation"> \[ h_{\alpha,t}(b)=\int_0^t e^{-(b+\alpha)s}\,ds. \] </div> <p>For any finite \(t&gt;0\), this weight is positive even when \(b+\alpha\) is negative. At \(b+\alpha=0\), it equals \(t\). We can therefore use shifts beyond the stability range of an inverse.</p> <p>Let \(a_-\) be the lower edge of the limiting sketched spectrum and set \(\alpha_t=-a_--1/t\). Below the fold, Proposition 3.3 gives</p> <div class="blog-equation"> \[ R_{\mathrm{FT}}(t)=R_{\mathrm{floor}}-\frac{c_w}{\sqrt t}+o(t^{-1/2}). \] </div> <p>For any compactly supported distribution of Newton energy on multiple eigenvalues, \(c_w&gt;0\). For sufficiently large finite \(t\), FT therefore improves on every stable shifted inverse, even when all the energy is in the tail.</p> <p>To first order, FT reduces the effective regularization below \(\mu_0\), helping the smallest eigenvalues most.</p> <p>With \(q\) independent workers, the variance term scales as \(1/q\). Figure 1 compares FT with the zero-shift inverse (\(\alpha=0\)) and a near-edge inverse (\(\alpha=-8a_-/9\)). I use the FT formulas below without tuning.</p> <p>At 16 workers, FT and the near-edge inverse leave 6.65% and 6.59% of the gap. At 1,024 workers, FT leaves <strong>0.141%, below the 0.158% asymptotic floor for stable inverses.</strong> The near-edge inverse leaves 1.005%.</p> <figure class="blog-figure"> <picture> <source media="screen and (max-width: 560px)" srcset="/assets/img/ft-workers-mobile.png"></source> <img src="/assets/img/ft-workers.png" alt="The response ratio of the averaged direction is 1.01 for FT, 0.92 for the near-edge inverse and 0.84 for zero shift. The Newton target is 1. At 256 workers FT has the smallest loss." width="2520" height="792" style="width:100%;height:auto" loading="lazy"> </picture> <figcaption><strong>Figure 1. Eight leading modes share all Newton energy equally.</strong> The head and tail are log-spaced on \([1/8,1]\) and \([1/640,1/40]\), with \(m=40\) and \(\lambda=\mu_0/4\). (a) Each dot is a worker’s mean response on the smaller four divided by its mean on all eight. Bars use 32,768 workers. (b) Loss includes all 640 coordinates. The dotted line shows the asymptotic floor.</figcaption> </figure> <h2 id="from-second--to-fourth-order-loss">From second- to fourth-order loss</h2> <p>I chose the spectrum in Figure 1 to illustrate Theorem 3.2. The gradient lies on leading eigenvalues separated from a tail of high effective rank. Let \(\theta_{\min}\) be the smallest of these leading eigenvalues and define \(\zeta=\mu_0/\theta_{\min}\).</p> <p>At the boundary of stability the response is</p> <div class="blog-equation"> \[ r_{\mu_0}(\theta)=1-\frac{\mu_0-\lambda}{\theta+\mu_0}. \] </div> <p>For distinct leading eigenvalues in fixed proportions, with nonvanishing Newton weights and \(\lambda\leq\rho\mu_0\) for fixed \(\rho&lt;1\), the responses differ by order \(\zeta\). Their variance is therefore of order \(\zeta^2\).</p> <p>Sketching shifts each leading eigenvalue \(\theta\) to approximately \(\theta+a\), where \(a=\lim_{d\to\infty}\operatorname{tr}(H_{\mathrm{tail}})/m\). Since the leading displacement is common to all of them, the theorem prescribes a single pair of parameters.</p> <div class="blog-equation"> \[ \alpha=\lambda-a, \qquad t=\frac{2\log(1/\zeta)}{\theta_{\min}}. \] </div> <p>The shift cancels the common displacement. Since \(a-a_-\geq2\mu_0\), it lies beyond the stability limit of a shifted inverse. At the chosen time, the stopping error on each outlier is at most \(e^{-\theta_{\min}t}=\zeta^2\).</p> <p>When the tail eigenvalues are at most \(\mu_0\) and \(\zeta\leq1/4\), only \(O(\zeta^2)\) of each leading direction's spectral weight lies outside its sketched outlier. Controlling the growth of this remaining component gives the uniform bound</p> <div class="blog-equation"> \[ \sup_{\theta}\left|r_{\mathrm{FT}}(\theta)-1\right| =O\!\left(\zeta^2\log(1/\zeta)\right). \] </div> <p><strong>The fourth-order gain follows because the directional loss is quadratic in the response error.</strong></p> <div class="blog-equation"> \[ \inf_{\mathrm{stable}}R_\infty=\Theta(\zeta^2), \quad R_{\infty,\mathrm{FT}}=O\!\left(\zeta^4\log^2(1/\zeta)\right). \] </div> <figure class="blog-figure"> <img src="/assets/img/ft-directional-loss.png" alt="Across 64 leading eigenvalues the finite-time response varies less than the stable boundary response. Finite-time loss is lower for flat, geometric and power-law tails." width="2160" height="960" loading="lazy"> <figcaption><strong>Figure 2. One shift and stopping time for 64 leading eigenvalues.</strong> I evaluated the limiting formulas on 64 log-spaced eigenvalues from 0.5 to 4 with equal Newton weights. The left panel shows the responses after the best common rescaling for a flat tail at \(d/m=256\). The right panel compares three tail spectra at \(d/m=64,256,1024\), with \(a=1\) and \(\lambda=\mu_0/4\). The ratio of stable to FT loss ranges from 6.3 to 13.3.</figcaption> </figure> <p>The gain is sensitive to the distribution of Newton energy. At 256 workers in Figure 1, FT leaves 0.48% of the gap and the near-edge inverse leaves 1.29%. When I move <strong>5% of the Newton energy into the tail</strong> and keep both filters fixed, the losses rise to 3.09% and 4.12%, respectively.</p> <p>Early stopping is commonly used to increase regularization. Here, we combine early stopping with a negative shift to reduce the implicit regularization from sketching below what any stable shifted inverse can achieve.</p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/what-is-negative-shifted-gradient-descent/">What Is Negative-Shifted Gradient Descent—When the Useful Estimator Is Not an Endpoint</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/de-floored-pcr/">The Spectrum Was Known to Be Biased. Why Did PCR Keep Inverting It?</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/shrinkage-is-not-a-universal-law/">Shrinkage Is Not a Universal Law</a> </li> </ul> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Peng Zhao. Built with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> and hosted by <a href="https://pages.github.com/" rel="external nofollow noopener" target="_blank">GitHub Pages</a>. Last updated: December 19, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5P27QER41"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-Q5P27QER41");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "Publications",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-students-amp-mentees",
+          title: "Students &amp; Mentees",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/students/";
+          },
+        },{id: "nav-teaching",
+          title: "Teaching",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "post-debiasing-hessian-sketches-with-finite-time-gradient-flow",
+        
+          title: "Debiasing Hessian Sketches with Finite-Time Gradient Flow",
+        
+        description: "Why averaging leaves a directional bias in small Hessian sketches and how finite-time filtering reduces the loss from second to fourth order under a spectral separation condition.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/finite-time-hessian-sketching/";
+          
+        },
+      },{id: "post-what-is-negative-shifted-gradient-descent-when-the-useful-estimator-is-not-an-endpoint",
+        
+          title: "What Is Negative-Shifted Gradient Descent—When the Useful Estimator Is Not an Endpoint",
+        
+        description: "The correction that removes high-dimensional implicit shrinkage can sit exactly at, or beyond, the pole that rules out every stable negative-ridge endpoint. Finite-time dynamics make that region usable.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/what-is-negative-shifted-gradient-descent/";
+          
+        },
+      },{id: "post-the-spectrum-was-known-to-be-biased-why-did-pcr-keep-inverting-it",
+        
+          title: "The Spectrum Was Known to Be Biased. Why Did PCR Keep Inverting It?...",
+        
+        description: "De-floored PCR performs spectral deattenuation by removing an endogenous high-dimensional floor before inversion, in the regime where that floor is large enough to matter yet inexpensive to remove.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/de-floored-pcr/";
+          
+        },
+      },{id: "post-shrinkage-is-not-a-universal-law",
+        
+          title: "Shrinkage Is Not a Universal Law",
+        
+        description: "Why anisotropic prediction geometry can make selective anti-shrinkage—the expansion of signal-rich directions—the right correction in overparameterized regression.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/shrinkage-is-not-a-universal-law/";
+          
+        },
+      },{id: "news-presented-at-and-chaired-a-session-for-the-2026-icsa-applied-statistics-symposium-in-arlington-virginia",
+          title: 'Presented at and chaired a session for the 2026 ICSA Applied Statistics Symposium...',
+          description: "",
+          section: "News",},{id: "news-our-paper-an-approximate-bayesian-approach-to-covariate-dependent-graphical-modeling-was-accepted-by-bernoulli",
+          title: 'Our paper **An Approximate Bayesian Approach to Covariate-dependent Graphical Modeling** was accepted by...',
+          description: "",
+          section: "News",},{id: "news-new-preprint-de-floored-principal-component-regression-when-rank-selection-alone-is-insufficient-for-prediction-https-arxiv-org-abs-2607-16638",
+          title: 'New preprint: [De-floored Principal Component Regression: When Rank Selection Alone Is Insufficient for...',
+          description: "",
+          section: "News",},{id: "news-new-preprint-beyond-negative-ridge-endpoints-mixed-sign-spectral-regularization-via-negative-shifted-gradient-descent-https-arxiv-org-abs-2607-22474",
+          title: 'New preprint: [Beyond Negative-Ridge Endpoints: Mixed-Sign Spectral Regularization via Negative-Shifted Gradient Descent](https://arxiv.org/abs/2607.22474).',
+          description: "",
+          section: "News",},{id: "news-new-blog-post-shrinkage-is-not-a-universal-law-post-url-2026-08-06-shrinkage-is-not-a-universal-law-when-expansion-rather-than-shrinkage-is-the-right-correction-in-overparameterized-prediction",
+          title: 'New blog post: [Shrinkage Is Not a Universal Law]({% post_url 2026-08-06-shrinkage-is-not-a-universal-law %}) —...',
+          description: "",
+          section: "News",},{id: "news-new-blog-post-the-spectrum-was-known-to-be-biased-why-did-pcr-keep-inverting-it-post-url-2026-08-07-de-floored-pcr-de-floored-pcr-and-correcting-the-spectral-floor-before-inversion",
+          title: 'New blog post: [The Spectrum Was Known to Be Biased. Why Did PCR...',
+          description: "",
+          section: "News",},{id: "news-new-blog-post-what-is-negative-shifted-gradient-descent-when-the-useful-estimator-is-not-an-endpoint-post-url-2026-08-13-what-is-negative-shifted-gradient-descent-how-a-finite-time-signed-path-passes-smoothly-through-the-would-be-endpoint-pole-and-creates-head-anti-shrinkage-with-controlled-lower-spectrum-exposure",
+          title: 'New blog post: [What Is Negative-Shifted Gradient Descent—When the Useful Estimator Is Not...',
+          description: "",
+          section: "News",},{id: "news-our-lab-has-been-approved-to-join-anthropic-39-s-claude-team-plan-for-scientists-https-www-anthropic-com-news-expanding-support-for-scientists-thank-you-to-anthropic-for-supporting-our-research",
+          title: 'Our lab has been approved to join Anthropic&amp;#39;s [Claude Team plan for Scientists](https://www.anthropic.com/news/expanding-support-for-scientists)....',
+          description: "",
+          section: "News",},{id: "news-welcome-ira-to-our-research-group",
+          title: 'Welcome **Ira** to our research group!',
+          description: "",
+          section: "News",},{id: "news-our-paper-when-does-subspace-direction-matter-for-lora-regime-analysis-of-the-magnitude-principle-in-few-shot-adaptation-has-been-accepted-to-neurips-2026-congratulations-to-nischal-https-nischal1011-github-io",
+          title: 'Our paper When Does Subspace Direction Matter for LoRA? Regime Analysis of the...',
+          description: "",
+          section: "News",},{id: "news-i-gave-a-colloquium-talk-in-the-department-of-statistics-at-the-university-of-virginia-https-statistics-as-virginia-edu-scheduled-colloquia",
+          title: 'I gave a colloquium talk in the [Department of Statistics at the University...',
+          description: "",
+          section: "News",},{id: "news-i-was-recognized-as-a-top-reviewer-for-neurips-2026",
+          title: 'I was recognized as a **Top Reviewer for NeurIPS 2026**.',
+          description: "",
+          section: "News",},{id: "news-our-paper-auditing-recall-of-named-entity-recognition-systems-via-representative-sentence-sampling-https-arxiv-org-abs-2612-25443-was-accepted-to-aaai-2027-congratulations-to-nischal-https-nischal1011-github-io",
+          title: 'Our paper “[Auditing Recall of Named Entity Recognition Systems via Representative Sentence Sampling](https://arxiv.org/abs/2612.25443)”...',
+          description: "",
+          section: "News",},{id: "news-i-gave-a-virtual-talk-on-mixed-sign-spectral-regularization-via-negative-shifted-gradient-descent-research-negative-shifted-highlight-at-cfe-cmstatistics-2026",
+          title: 'I gave a virtual talk on [mixed-sign spectral regularization via negative-shifted gradient descent](/research/#negative-shifted-highlight)...',
+          description: "",
+          section: "News",},{id: "news-our-paper-finite-time-hessian-sketching-below-the-effective-dimension-threshold-was-accepted-to-iclr-2027-congratulations-to-my-students-nischal-https-nischal1011-github-io-and-ira",
+          title: 'Our paper “Finite-Time Hessian Sketching Below the Effective-Dimension Threshold” was accepted to **ICLR...',
+          description: "",
+          section: "News",},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://pengzhaostat.github.io/assets/pdf/Peng_Zhao_CV.pdf", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/pengzhaostat", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/peng-zhao-289098111", "_blank");
+        },
+      },{
+        id: 'social-x_profile',
+        title: 'X_profile',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://x.com/PengZhao1155881", "_blank");
+        },
+      },{
+        id: 'social-alphaxiv',
+        title: 'Alphaxiv',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.alphaxiv.org/@peng-zhao-2", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0001-7043-0389", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=eZD-yZUAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
