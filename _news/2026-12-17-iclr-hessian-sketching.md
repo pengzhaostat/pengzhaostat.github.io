@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper “Finite-Time Hessian Sketching Below the Effective-Dimension Threshold” was accepted to **ICLR 2027**. Congratulations to my students [Nischal](https://nischal1011.github.io/) and Ira!
+Our paper “[Finite-Time Hessian Sketching Below the Effective-Dimension Threshold](https://arxiv.org/abs/2612.31865)” was accepted to **ICLR 2027**. Congratulations to my students [Nischal](https://nischal1011.github.io/) and Ira!
