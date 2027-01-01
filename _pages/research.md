@@ -16,7 +16,7 @@ High-dimensional procedures regularize not only through explicit penalties, but 
   <header class="rh-header">
     <p class="rh-kicker">Research Highlight · Preprint</p>
     <h2 id="rh-nystrom-title">Improving Eigenvalue Estimates from Randomized Nyström Sketches</h2>
-    <p class="rh-takeaway">Randomized Nyström sketches systematically underestimate the leading eigenvalues of a large matrix. Corrected Nyström estimates the missing part of each eigenvalue from the same sketch, with no further product with the matrix.</p>
+    <p class="rh-takeaway">Randomized Nyström sketches systematically underestimate the leading eigenvalues of a large matrix. The matrix is fixed, but the random vectors used for the sketch come from a distribution that we choose. Corrected Nyström uses this <strong>known distribution</strong> to form one <strong>estimating equation</strong> for each leading eigenvalue. Each equation estimates the missing part of its eigenvalue from the same sketch, with no further product with the matrix.</p>
     <div class="rh-actions" aria-label="Research links">
       <span class="rh-button is-disabled">arXiv</span>
       <a class="rh-button" href="https://github.com/pengzhaostat/hidden-row-nystrom" target="_blank" rel="noopener noreferrer">Code</a>
@@ -54,7 +54,7 @@ High-dimensional procedures regularize not only through explicit penalties, but 
   </figure>
 
   <div class="rh-common-spike">
-    <p><strong>The random error acts only on the deficit.</strong> The corrected eigenvalue is the solution \(t>\ell_i\) of one equation. For one pass,</p>
+    <p>The random error acts <strong>only on the deficit</strong>. The corrected eigenvalue is the solution \(t>\ell_i\) of one equation. For one pass,</p>
     <div class="rh-equation-grid" aria-label="Exact equation and the two corrections">
       <div><span>Exact secular equation</span>\[\theta_i(\theta_i-\ell_i)\,\omega_i^\top\mathcal X\omega_i=1\]</div>
       <div><span>Unit equation</span>\[t\,(t-\ell_i)\,S_1=1\]</div>

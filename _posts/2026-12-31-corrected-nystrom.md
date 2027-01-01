@@ -25,7 +25,7 @@ Kernel methods and principal component analysis often need only a few leading ei
 
 Nyström approximation systematically underestimates these eigenvalues. Averaging many sketches reduces the variance, but every sketch errs in the same direction, so the bias remains.
 
-In our new paper, _Improving Eigenvalue Estimates from Randomized Nyström Sketches_, we estimate the missing part of each eigenvalue from the same sketch. **Each leading eigenvalue has its own equation, and the sketch already contains every number that the equation needs.** The corrections keep the computed eigenvectors and use no further product with the matrix.
+In our new paper, _Improving Eigenvalue Estimates from Randomized Nyström Sketches_, we estimate the missing part of each eigenvalue from the same sketch. This works because we choose the **distribution of the random vectors**. Each leading eigenvalue has **its own equation**, and the sketch already contains every number that the equation needs. The corrections keep the computed eigenvectors and use no further product with the matrix.
 
 ## How much a sketch misses
 
@@ -75,7 +75,7 @@ In our new paper, _Improving Eigenvalue Estimates from Randomized Nyström Sketc
 
 <div class="blog-equation">\[\begin{gathered}t\,(t-\ell_i)\,S_1=1,\\\widehat\theta_i=\tfrac12\Bigl(\ell_i+\sqrt{\ell_i^2+4/S_1}\,\Bigr).\end{gathered}\]</div>
 
-<p><strong>The random error acts only on the deficit.</strong> If \(\rho_i\) is the ratio of the quadratic form to \(S_1\), then</p>
+<p>The random error acts <strong>only on the deficit</strong>. If \(\rho_i\) is the ratio of the quadratic form to \(S_1\), then</p>
 
 <div class="blog-equation">\[|\widehat\theta_i-\theta_i|\le|\rho_i-1|\,(\theta_i-\ell_i).\]</div>
 
