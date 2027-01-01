@@ -10,7 +10,88 @@ nav_order: 1
 
 ## High-dimensional statistics and implicit regularization
 
-High-dimensional procedures regularize not only through explicit penalties, but also through sampling geometry, spectral truncation, and finite-time optimization. I study when these mechanisms attenuate recoverable signal, how to quantify the corresponding variance price, and when deattenuation or anti-shrinkage improves prediction.
+High-dimensional procedures regularize not only through explicit penalties, but also through sampling geometry, spectral truncation, and finite-time optimization. I study when these mechanisms attenuate recoverable signal, how to quantify the corresponding variance price, and when deattenuation or anti-shrinkage improves prediction. A recent direction is randomized numerical linear algebra, where Nyström approximations from small random sketches attenuate the leading eigenvalues of large matrices.
+
+<section class="research-highlight rh-nystrom" id="corrected-nystrom-highlight" aria-labelledby="rh-nystrom-title">
+  <header class="rh-header">
+    <p class="rh-kicker">Research Highlight · Preprint</p>
+    <h2 id="rh-nystrom-title">Improving Eigenvalue Estimates from Randomized Nyström Sketches</h2>
+    <p class="rh-takeaway">Randomized Nyström sketches systematically underestimate the leading eigenvalues of a large matrix. Corrected Nyström estimates the missing part of each eigenvalue from the same sketch, with no further product with the matrix.</p>
+    <div class="rh-actions" aria-label="Research links">
+      <span class="rh-button is-disabled">arXiv</span>
+      <a class="rh-button" href="https://github.com/pengzhaostat/hidden-row-nystrom" target="_blank" rel="noopener noreferrer">Code</a>
+      <a class="rh-button" href="{{ '/blog/2026/corrected-nystrom/' | relative_url }}">Blog post</a>
+    </div>
+  </header>
+
+  <div class="rh-background">
+    <h3>Why Nyström sketches underestimate the eigenvalues</h3>
+    <p>Kernel methods and principal component analysis often need only a few leading eigenvalues \(\theta_1\ge\theta_2\ge\cdots\) of a large positive semidefinite matrix \(A\). Randomized Nyström approximation draws a Gaussian random start \(\Omega\) with \(m\) columns, computes the sketch \(A\Omega\) in one pass over the data, and forms</p>
+    <p class="rh-background-equation">\[\widehat A=A\Omega\,(\Omega^\top A\Omega)^{-1}(A\Omega)^\top,\qquad 0\preceq\widehat A\preceq A.\]</p>
+    <p>The second relation implies that the \(i\)th eigenvalue \(\ell_i\) of \(\widehat A\) is never larger than \(\theta_i\). We call \(\theta_i-\ell_i\) the <strong>deficit</strong>. Averaging independent sketches reduces the variance but leaves this bias.</p>
+  </div>
+
+  <figure class="rh-figure">
+    <figcaption><strong>Figure A. Twenty leading eigenvalues of a kernel matrix from one pass.</strong> The Gaussian kernel matrix has order 5,000 and the sketch has 48 columns. (a) Means over 64 random starts for ordinary Nyström and the size-matched equation. (b) Means divided by the true eigenvalues, with the 5th to 95th percentile range. Ordinary Nyström recovers on average 88 percent of the largest eigenvalue and 38 percent of the twentieth.</figcaption>
+    <picture>
+      <source media="(max-width: 560px)" srcset="{{ '/assets/img/corrected-nystrom-typical-mobile.png' | relative_url }}">
+      <img src="{{ '/assets/img/corrected-nystrom-typical.png' | relative_url }}" alt="Ordinary Nyström estimates lie below the true eigenvalues, from 88 percent of the first to 38 percent of the twentieth. The means of both corrected estimates stay close to the true values." width="2280" height="825" loading="lazy">
+    </picture>
+  </figure>
+
+  <ol class="rh-steps" aria-label="Three steps of the correction">
+    <li><span class="rh-step-number">1</span><div><strong>Hide one row.</strong><p>In the eigenbasis of \(A\), the random start has one Gaussian row for each eigenvector. Row \(i\) is hidden because its eigenvector is unknown.</p></div></li>
+    <li><span class="rh-step-number">2</span><div><strong>Solve one equation.</strong><p>Deleting row \(i\) and putting it back gives a secular equation between \(\ell_i\) and \(\theta_i\). Its quadratic form in the hidden row is replaced by a trace, which the lower Nyström eigenpairs estimate.</p></div></li>
+    <li><span class="rh-step-number">3</span><div><strong>Cancel the random length.</strong><p>Each \(\ell_i\) has a trial vector, and its Rayleigh quotient gives a second identity. The random length of the hidden row enters both sides and cancels.</p></div></li>
+  </ol>
+
+  <figure class="rh-figure">
+    <figcaption><strong>Figure B. Delete row 1 and put it back.</strong> (a) The first rows of the random start in the eigenbasis, with the hidden row in orange. (b) Nyström values of one sketch of the matrix in Figure A, without and with this row. The row adds the value \(\ell_1\) and hardly moves the others. The secular equation determines the deficit \(\theta_1-\ell_1\).</figcaption>
+    <picture>
+      <source media="(max-width: 560px)" srcset="{{ '/assets/img/corrected-nystrom-hidden-row-mobile.png' | relative_url }}">
+      <img src="{{ '/assets/img/corrected-nystrom-hidden-row.png' | relative_url }}" alt="Left: rows of a random matrix, the first one in orange. Right: three lines with the true eigenvalues, the Nyström values without row 1 and the Nyström values with row 1. Adding row 1 creates one new value at 0.86 times the largest eigenvalue and leaves the other values almost unchanged." width="2280" height="675" loading="lazy">
+    </picture>
+  </figure>
+
+  <div class="rh-common-spike">
+    <p><strong>The random error acts only on the deficit.</strong> The corrected eigenvalue is the solution \(t>\ell_i\) of one equation. For one pass,</p>
+    <div class="rh-equation-grid" aria-label="Exact equation and the two corrections">
+      <div><span>Exact secular equation</span>\[\theta_i(\theta_i-\ell_i)\,\omega_i^\top\mathcal X\omega_i=1\]</div>
+      <div><span>Unit equation</span>\[t\,(t-\ell_i)\,S_1=1\]</div>
+      <div><span>Size-matched equation</span>\[t\,(t-\ell_i)(R_iS_3-S_2)=(t-R_i)S_1\]</div>
+    </div>
+    <p>Here \(\omega_i\) is the hidden row, \(\mathcal X\) depends on the other rows and \(\ell_i\), \(R_i\) is the Rayleigh quotient, and \(S_1,S_2,S_3\) are sums over the lower Nyström eigenpairs. If \(\rho_i\) is the ratio of the quadratic form to \(S_1\), the unit estimate satisfies</p>
+    <p class="rh-background-equation">\[|\widehat\theta_i-\theta_i|\le|\rho_i-1|\,(\theta_i-\ell_i).\]</p>
+    <p>When \(\rho_i\) is off by 20 percent, at most a fifth of the deficit remains.</p>
+  </div>
+
+  <figure class="rh-figure" data-nystrom-demo data-source="{{ '/assets/json/corrected-nystrom-sketches.json' | relative_url }}">
+    <figcaption><strong>Figure C. The unit equation on stored sketches.</strong> (a) Left side of the equation for one sketch of the matrix in Figure A. The blue curve reaches one at the unit estimate. The dashed curve uses the exact quadratic form and reaches one at the true eigenvalue. The thick segment on the axis is the deficit, and the blue segment is the error that remains. (b) Each mark is one sketch, and the bars show the means.<span hidden> The large marks belong to the chosen sketch.</span></figcaption>
+    <div class="rh-controls" aria-label="Choice of the sketch and the eigenvalue" hidden>
+      <label for="rh-sketch">Sketch <output id="rh-sketch-value" for="rh-sketch">1</output></label>
+      <input id="rh-sketch" type="range" min="1" max="64" step="1" value="1">
+      <label for="rh-index">Eigenvalue <output id="rh-index-value" for="rh-index">1</output></label>
+      <input id="rh-index" type="range" min="1" max="20" step="1" value="1">
+    </div>
+    <ul class="rh-key" aria-label="Legend" hidden>
+      <li><svg viewBox="0 0 24 12" aria-hidden="true"><path class="rh-ny-ordinary" d="M6 6L12 0L18 6L12 12Z"></path></svg>ordinary Nyström</li>
+      <li><svg viewBox="0 0 24 12" aria-hidden="true"><path class="rh-ny-curve" d="M0 6H24"></path><circle class="rh-ny-unit" cx="12" cy="6" r="5"></circle></svg>unit equation</li>
+      <li><svg viewBox="0 0 24 12" aria-hidden="true"><rect class="rh-ny-matched" x="7" y="1" width="10" height="10"></rect></svg>size-matched equation</li>
+      <li><svg viewBox="0 0 24 12" aria-hidden="true"><path class="rh-ny-exact" d="M0 6H24"></path></svg>exact equation</li>
+    </ul>
+    <div data-plot>
+      <picture>
+        <source media="(max-width: 560px)" srcset="{{ '/assets/img/corrected-nystrom-equation-mobile.png' | relative_url }}">
+        <img src="{{ '/assets/img/corrected-nystrom-equation.png' | relative_url }}" alt="Left: the unit equation for one sketch. Its curve starts at 0.86 times the true eigenvalue and reaches one at 0.98. Right: estimates from 64 sketches. The ordinary values average 0.88, the unit estimates 1.00 and the size-matched estimates 1.00 with the smallest spread." width="2280" height="795" loading="lazy">
+      </picture>
+    </div>
+    <p class="rh-control-note" data-readout aria-live="polite" hidden></p>
+  </figure>
+
+  <p><strong>Theory.</strong> For a one-pass Gaussian sketch and a fixed number of leading eigenvalues, the mean squared error of both corrections is at most \(C/m\) times that of ordinary Nyström under conditions on the lower eigenvalues. The leading eigenvalues may coincide, and ordinary Nyström may miss most of an eigenvalue. Under explicit conditions, the same rate holds for any fixed number of block Krylov passes on spectra with polynomial decay or a broad tail.</p>
+
+  <p><strong>Experiments.</strong> We tested the corrections on 267 matrices, most of them kernel matrices from real data. They remove most of the squared error at little additional cost. In one pass, size matching often outperforms ordinary Nyström with four times as many columns.</p>
+</section>
 
 <section class="research-highlight" id="negative-shifted-highlight" aria-labelledby="rh-title">
   <header class="rh-header">
@@ -130,4 +211,5 @@ Many modern datasets describe relationships rather than independent observations
 
 I also work on statistical questions in fine-tuning and evaluating machine-learning models. One paper shows that the starting subspace of a LoRA adapter matters most when labeled data are scarce relative to the representation dimension, and uses a spiked-covariance analysis to describe when that subspace can be estimated stably ([NeurIPS 2026](https://arxiv.org/abs/2611.23428)). Another audits the recall of named entity recognition systems by sampling representative sentences ([AAAI 2027](https://arxiv.org/abs/2612.25443), [code](https://github.com/Nischal1011/capture-recapture-ner)).
 
+<script src="{{ '/assets/js/corrected-nystrom-highlight.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/research-highlight.js' | relative_url }}" defer></script>

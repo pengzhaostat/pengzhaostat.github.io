@@ -401,6 +401,122 @@
   }
 }
 
+/* Corrected Nyström highlight: same colors as the figures of the paper */
+
+.rh-nystrom {
+  --rh-ink: #222222;
+  --rh-muted: #6b6b6b;
+  --rh-unit: #0072b2;
+  --rh-matched: #009e73;
+}
+
+html[data-theme="dark"] .rh-nystrom {
+  --rh-ink: #e8e8e8;
+  --rh-muted: #a3a3a3;
+  --rh-unit: #3a8fe0;
+  --rh-matched: #1faf7a;
+}
+
+.rh-nystrom [hidden] {
+  display: none !important;
+}
+
+.rh-nystrom .rh-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.rh-nystrom .rh-label {
+  font-size: 13px;
+}
+
+.rh-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  font-size: 0.84rem;
+  list-style: none;
+}
+
+.rh-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rh-key svg {
+  flex: none;
+  width: 24px;
+  height: 12px;
+}
+
+.rh-ny-rule,
+.rh-ny-exact {
+  fill: none;
+  stroke: var(--rh-muted);
+}
+
+.rh-ny-rule {
+  stroke-width: 1;
+}
+
+.rh-ny-exact {
+  stroke-width: 1.6;
+  stroke-dasharray: 6 4;
+}
+
+.rh-ny-curve {
+  fill: none;
+  stroke: var(--rh-unit);
+  stroke-width: 2;
+}
+
+.rh-ny-deficit {
+  stroke: var(--rh-ink);
+  stroke-width: 4;
+}
+
+.rh-ny-remaining {
+  stroke: var(--rh-unit);
+  stroke-width: 4;
+}
+
+.rh-ny-open {
+  fill: var(--global-card-bg-color, var(--global-bg-color));
+  stroke: var(--rh-muted);
+  stroke-width: 1.8;
+}
+
+.rh-ny-ordinary {
+  fill: var(--rh-ink);
+}
+
+.rh-ny-unit {
+  fill: var(--rh-unit);
+}
+
+.rh-ny-matched {
+  fill: var(--rh-matched);
+}
+
+.rh-ny-dots {
+  opacity: 0.38;
+}
+
+.rh-ny-current {
+  stroke: var(--global-card-bg-color, var(--global-bg-color));
+  stroke-width: 1.5;
+}
+
+.rh-ny-mean {
+  stroke: var(--rh-ink);
+  stroke-width: 2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .research-highlight * {
     scroll-behavior: auto !important;
