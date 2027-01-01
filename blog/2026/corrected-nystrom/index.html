@@ -1,0 +1,272 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Correcting Nyström Eigenvalues from the Same Sketch | Peng Zhao </title> <meta name="author" content="Peng Zhao"> <meta name="description" content="Why randomized Nyström sketches underestimate leading eigenvalues, and how one equation per eigenvalue estimates the missing part without another product with the matrix."> <meta name="keywords" content="High-dimensional statistics; implicit/algorithmic regularization; deattenuation and anti-shrinkage; network/graph data analysis; multivariate statistics; negative-shifted gradient descent"> <meta property="og:site_name" content="Peng Zhao"> <meta property="og:type" content="article"> <meta property="og:title" content="Peng Zhao | Correcting Nyström Eigenvalues from the Same Sketch"> <meta property="og:url" content="https://pengzhaostat.github.io/blog/2026/corrected-nystrom/"> <meta property="og:description" content="Why randomized Nyström sketches underestimate leading eigenvalues, and how one equation per eigenvalue estimates the missing part without another product with the matrix."> <meta property="og:image" content="/assets/img/peng_zhao.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Correcting Nyström Eigenvalues from the Same Sketch"> <meta name="twitter:description" content="Why randomized Nyström sketches underestimate leading eigenvalues, and how one equation per eigenvalue estimates the missing part without another product with the matrix."> <meta name="twitter:image" content="/assets/img/peng_zhao.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Peng Zhao"
+        },
+        "url": "https://pengzhaostat.github.io/blog/2026/corrected-nystrom/",
+        "@type": "BlogPosting",
+        "description": "Why randomized Nyström sketches underestimate leading eigenvalues, and how one equation per eigenvalue estimates the missing part without another product with the matrix.",
+        "headline": "Correcting Nyström Eigenvalues from the Same Sketch",
+        
+        "sameAs": [null,"https://github.com/pengzhaostat","https://www.linkedin.com/in/peng-zhao-289098111","https://x.com/PengZhao1155881","https://www.alphaxiv.org/@peng-zhao-2","https://orcid.org/0000-0001-7043-0389","https://scholar.google.com/citations?user=eZD-yZUAAAAJ"],
+        
+        "name": "Peng Zhao",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 1050px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%CE%A3&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://pengzhaostat.github.io/blog/2026/corrected-nystrom/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Peng Zhao </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/students/">Students &amp; Mentees </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">Teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Correcting Nyström Eigenvalues from the Same Sketch</h1> <p class="post-meta"> Created on December 31, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/statistics"> <i class="fa-solid fa-hashtag fa-sm"></i> statistics</a>   <a href="/blog/tag/machine-learning"> <i class="fa-solid fa-hashtag fa-sm"></i> machine-learning</a>   <a href="/blog/tag/randomized-numerical-linear-algebra"> <i class="fa-solid fa-hashtag fa-sm"></i> randomized-numerical-linear-algebra</a>   <a href="/blog/tag/nystrom-approximation"> <i class="fa-solid fa-hashtag fa-sm"></i> nystrom-approximation</a>   <a href="/blog/tag/eigenvalue-estimation"> <i class="fa-solid fa-hashtag fa-sm"></i> eigenvalue-estimation</a>   <a href="/blog/tag/bias-correction"> <i class="fa-solid fa-hashtag fa-sm"></i> bias-correction</a>   <a href="/blog/tag/anti-shrinkage"> <i class="fa-solid fa-hashtag fa-sm"></i> anti-shrinkage</a>   ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <link rel="stylesheet" href="/assets/css/blog-post.css"> <p><a href="https://github.com/pengzhaostat/hidden-row-nystrom" rel="external nofollow noopener" target="_blank">Code</a> · <a href="/research/#corrected-nystrom-highlight">Interactive Research Highlight</a> · arXiv link forthcoming</p> <p>Kernel methods and principal component analysis often need only a few leading eigenvalues of a large positive semidefinite matrix. Randomized Nyström approximation estimates them from a sketch, one block of products with random vectors. This takes a single pass over the data.</p> <p>Nyström approximation systematically underestimates these eigenvalues. Averaging many sketches reduces the variance, but every sketch errs in the same direction, so the bias remains.</p> <p>In our new paper, <em>Improving Eigenvalue Estimates from Randomized Nyström Sketches</em>, we estimate the missing part of each eigenvalue from the same sketch. <strong>Each leading eigenvalue has its own equation, and the sketch already contains every number that the equation needs.</strong> The corrections keep the computed eigenvectors and use no further product with the matrix.</p> <h2 id="how-much-a-sketch-misses">How much a sketch misses</h2> <p>Let \(A\) have eigenvalues \(\theta_1\ge\theta_2\ge\cdots\ge0\). We draw a random start \(\Omega\), a matrix with \(m\) columns of independent standard normal entries, and compute the sketch \(A\Omega\). The Nyström approximation is</p> <div class="blog-equation">\[\widehat{A}=A\Omega\,(\Omega^{\top}A\Omega)^{-1}(A\Omega)^\top.\]</div> <p>It satisfies \(0\preceq\widehat{A}\preceq A\), so its \(i\)th eigenvalue \(\ell_i\) is never larger than \(\theta_i\). We call \(\theta_i-\ell_i\) the <strong>deficit</strong>.</p> <p>Figure 1 shows a typical kernel matrix from our experiments. On average, ordinary Nyström with \(m=48\) columns recovers 88 percent of the largest eigenvalue but only 38 percent of the twentieth. Both corrections, explained below, stay close to the true values.</p> <figure class="blog-figure"> <picture> <source media="(max-width: 560px)" srcset="/assets/img/corrected-nystrom-typical-mobile.png"></source> <img src="/assets/img/corrected-nystrom-typical.png" alt="Ordinary Nyström falls from 88 to 38 percent of the true eigenvalues. Both corrections stay close to them." width="2280" height="825" loading="lazy"> </picture> <figcaption><strong>Figure 1. Twenty leading eigenvalues of a Gaussian kernel matrix of order 5,000 from one pass with 48 columns.</strong> (a) Means over 64 random starts for ordinary Nyström and the size-matched equation. (b) Means divided by the true eigenvalues, with the 5th to 95th percentile range.</figcaption> </figure> <h2 id="the-hidden-row">The hidden row</h2> <p>Let \(u_1,u_2,\dots\) be the eigenvectors of \(A\). In this basis the random start has one independent standard Gaussian row \(\omega_j^\top=u_j^\top\Omega\) for each eigenvector. Row \(i\) is hidden because we do not know \(u_i\).</p> <p>Now delete row 1 and put it back (Figure 2). Without it, the sketch has no information about \(\theta_1\). With it, the value \(\ell_1\) appears and the other values hardly move.</p> <figure class="blog-figure"> <picture> <source media="(max-width: 560px)" srcset="/assets/img/corrected-nystrom-hidden-row-mobile.png"></source> <img src="/assets/img/corrected-nystrom-hidden-row.png" alt="Nyström values without and with row 1. The row adds one value and leaves the others almost unchanged." width="2280" height="675" loading="lazy"> </picture> <figcaption><strong>Figure 2. Delete row 1 and put it back.</strong> (a) The first rows of the random start in the eigenbasis. Darker cells have larger absolute values. (b) Nyström values of one sketch of the matrix in Figure 1, without and with the hidden row.</figcaption> </figure> <p>Putting any row \(i\) back changes the Nyström eigenvalue problem by a term of rank one. This gives the secular equation</p> <div class="blog-equation">\[\theta_i(\theta_i-\ell_i)\;\omega_i^\top\mathcal{X}\,\omega_i=1,\]</div> <p>where \(\mathcal{X}\) depends on the other rows and on \(\ell_i\). Secular equations for rank-one changes are classical (<a href="https://doi.org/10.1137/1015032" rel="external nofollow noopener" target="_blank">Golub</a>; <a href="https://doi.org/10.1016/S0898-1221(03)90229-X" rel="external nofollow noopener" target="_blank">Elhay, Golub and Ram</a>). Here we observe \(\ell_i\) after the change and solve for \(\theta_i\).</p> <h2 id="one-equation-per-eigenvalue">One equation per eigenvalue</h2> <p>The quadratic form \(\omega_i^\top\mathcal{X}\omega_i\) is unknown, but for a Gaussian row it is close to the trace of \(\mathcal{X}\). The lower Nyström eigenpairs estimate this trace by</p> <div class="blog-equation">\[S_1=\sum_{k&gt;i+1}\frac{\|c_k\|^2}{\ell_i-\ell_k},\]</div> <p>where \(c_k\) solves \((A\Omega)^{\top}A\Omega\,c_k=\ell_k\,\Omega^{\top}A\Omega\,c_k\) with \(c_k^{\top}\Omega^{\top}A\Omega\,c_k=1\). We leave out the next pair, \(k=i+1\), because a small gap \(\ell_i-\ell_{i+1}\) would dominate the sum. The <strong>unit equation</strong> and its solution are</p> <div class="blog-equation">\[\begin{gathered}t\,(t-\ell_i)\,S_1=1,\\\widehat\theta_i=\tfrac12\Bigl(\ell_i+\sqrt{\ell_i^2+4/S_1}\,\Bigr).\end{gathered}\]</div> <p><strong>The random error acts only on the deficit.</strong> If \(\rho_i\) is the ratio of the quadratic form to \(S_1\), then</p> <div class="blog-equation">\[|\widehat\theta_i-\theta_i|\le|\rho_i-1|\,(\theta_i-\ell_i).\]</div> <p>When \(\rho_i\) is off by 20 percent, at most a fifth of the deficit remains. In Figure 3(a) the quadratic form is 18 percent below its estimated trace. The ordinary value misses 14 percent of the largest eigenvalue, and the unit estimate misses 2 percent.</p> <figure class="blog-figure"> <picture> <source media="(max-width: 560px)" srcset="/assets/img/corrected-nystrom-equation-mobile.png"></source> <img src="/assets/img/corrected-nystrom-equation.png" alt="The unit equation for one sketch, and estimates of the largest eigenvalue from 64 sketches." width="2280" height="795" loading="lazy"> </picture> <figcaption><strong>Figure 3. The largest eigenvalue of the matrix in Figure 1.</strong> (a) Left side of the equation for one sketch. The dashed curve uses the exact quadratic form and reaches one at the true eigenvalue. The black segment is the deficit, and the blue segment is the error that remains. (b) Each mark is one sketch, and the bars show the means.</figcaption> </figure> <h2 id="cancelling-the-random-length">Cancelling the random length</h2> <p>One source of this error is the random length of the hidden row. The variable \(\|\omega_i\|^2/m\) has mean one and standard deviation \(\sqrt{2/m}\), about 20 percent for \(m=48\).</p> <p>The sketch also contains the Rayleigh quotient \(R_i\) of the trial vector \(\Omega c_i\). It gives a second identity for the same row. The random length enters both sides and cancels. This leads to the <strong>size-matched equation</strong></p> <div class="blog-equation">\[t\,(t-\ell_i)\,(R_iS_3-S_2)=(t-R_i)\,S_1,\]</div> <p>where \(S_2\) and \(S_3\) are two more sums over the lower eigenpairs. In Figure 3(b), the root mean squared error is 12 percent for ordinary Nyström, 2.4 percent for the unit equation and 0.9 percent for size matching.</p> <p>We recommend size matching for a list of leading eigenvalues. It gives more weight to nearby lower eigenvalues, so the unit equation can be more accurate when the next eigenvalue is close. In Figure 1(b), size matching has the smaller spread for the first six eigenvalues and the unit equation for the others.</p> <h2 id="what-we-can-prove">What we can prove</h2> <p>For a one-pass Gaussian sketch and a fixed number of leading eigenvalues, the mean squared error of both corrections is at most \(C/m\) times that of ordinary Nyström under conditions on the lower eigenvalues. The main one is a broad tail: their sum is spread over many more than \(m\) of them. Under explicit conditions, the same rate holds for any fixed number of block Krylov passes on spectra with polynomial decay or a broad tail.</p> <p>The result needs no gap between the leading eigenvalues, which may even coincide. For one pass it also covers weak signals, where ordinary Nyström misses most of an eigenvalue. In one such example, its relative mean squared error tends to one as the matrix and the sketch grow, while that of both corrections tends to zero.</p> <h2 id="accuracy-at-a-fixed-cost">Accuracy at a fixed cost</h2> <p>We tested the corrections on 267 matrices, most of them kernel matrices from public data sets.</p> <ul> <li>After one pass with 48 columns, size matching left at most about one percent of the squared loss of ordinary Nyström, pooled over each group of matrices.</li> <li>With 48 columns it was more accurate than ordinary Nyström with 192 columns in 417 of 434 cases with slow or moderate spectral decay and in 119 of 208 cases with fast decay.</li> <li>For a kernel matrix with 59,535 rows, one pass took about eight seconds. Both corrections of twenty eigenvalues took three milliseconds.</li> </ul> <p>If another pass is affordable, our tests favor taking it and correcting the final sketch. The corrected values can exceed the true eigenvalues, so keep the ordinary values when a guaranteed lower bound is essential.</p> <h2 id="using-the-code">Using the code</h2> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">hidden_row</span> <span class="kn">import</span> <span class="n">Sketch</span>
+
+<span class="n">sketch</span> <span class="o">=</span> <span class="nc">Sketch</span><span class="p">(</span><span class="k">lambda</span> <span class="n">V</span><span class="p">:</span> <span class="n">A</span> <span class="o">@</span> <span class="n">V</span><span class="p">,</span> <span class="n">Omega</span><span class="p">)</span>
+<span class="n">sketch</span><span class="p">.</span><span class="nf">corrected</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>  <span class="c1"># ten leading eigenvalues
+</span></code></pre></div></div> <p>The method needs only NumPy and SciPy. The <a href="https://github.com/pengzhaostat/hidden-row-nystrom" rel="external nofollow noopener" target="_blank">repository</a> also reproduces every table and figure of the paper.</p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/finite-time-hessian-sketching/">Debiasing Hessian Sketches with Finite-Time Gradient Flow</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/what-is-negative-shifted-gradient-descent/">What Is Negative-Shifted Gradient Descent—When the Useful Estimator Is Not an Endpoint</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/de-floored-pcr/">The Spectrum Was Known to Be Biased. Why Did PCR Keep Inverting It?</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/shrinkage-is-not-a-universal-law/">Shrinkage Is Not a Universal Law</a> </li> </ul> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2027 Peng Zhao. Built with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> and hosted by <a href="https://pages.github.com/" rel="external nofollow noopener" target="_blank">GitHub Pages</a>. Last updated: January 01, 2027. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5P27QER41"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-Q5P27QER41");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "Publications",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-students-amp-mentees",
+          title: "Students &amp; Mentees",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/students/";
+          },
+        },{id: "nav-teaching",
+          title: "Teaching",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "post-correcting-nyström-eigenvalues-from-the-same-sketch",
+        
+          title: "Correcting Nyström Eigenvalues from the Same Sketch",
+        
+        description: "Why randomized Nyström sketches underestimate leading eigenvalues, and how one equation per eigenvalue estimates the missing part without another product with the matrix.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/corrected-nystrom/";
+          
+        },
+      },{id: "post-debiasing-hessian-sketches-with-finite-time-gradient-flow",
+        
+          title: "Debiasing Hessian Sketches with Finite-Time Gradient Flow",
+        
+        description: "Why averaging leaves a directional bias in small Hessian sketches and how finite-time filtering reduces the loss from second to fourth order under a spectral separation condition.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/finite-time-hessian-sketching/";
+          
+        },
+      },{id: "post-what-is-negative-shifted-gradient-descent-when-the-useful-estimator-is-not-an-endpoint",
+        
+          title: "What Is Negative-Shifted Gradient Descent—When the Useful Estimator Is Not an Endpoint",
+        
+        description: "The correction that removes high-dimensional implicit shrinkage can sit exactly at, or beyond, the pole that rules out every stable negative-ridge endpoint. Finite-time dynamics make that region usable.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/what-is-negative-shifted-gradient-descent/";
+          
+        },
+      },{id: "post-the-spectrum-was-known-to-be-biased-why-did-pcr-keep-inverting-it",
+        
+          title: "The Spectrum Was Known to Be Biased. Why Did PCR Keep Inverting It?...",
+        
+        description: "De-floored PCR performs spectral deattenuation by removing an endogenous high-dimensional floor before inversion, in the regime where that floor is large enough to matter yet inexpensive to remove.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/de-floored-pcr/";
+          
+        },
+      },{id: "post-shrinkage-is-not-a-universal-law",
+        
+          title: "Shrinkage Is Not a Universal Law",
+        
+        description: "Why anisotropic prediction geometry can make selective anti-shrinkage—the expansion of signal-rich directions—the right correction in overparameterized regression.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/shrinkage-is-not-a-universal-law/";
+          
+        },
+      },{id: "news-presented-at-and-chaired-a-session-for-the-2026-icsa-applied-statistics-symposium-in-arlington-virginia",
+          title: 'Presented at and chaired a session for the 2026 ICSA Applied Statistics Symposium...',
+          description: "",
+          section: "News",},{id: "news-our-paper-an-approximate-bayesian-approach-to-covariate-dependent-graphical-modeling-was-accepted-by-bernoulli",
+          title: 'Our paper **An Approximate Bayesian Approach to Covariate-dependent Graphical Modeling** was accepted by...',
+          description: "",
+          section: "News",},{id: "news-new-preprint-de-floored-principal-component-regression-when-rank-selection-alone-is-insufficient-for-prediction-https-arxiv-org-abs-2607-16638",
+          title: 'New preprint: [De-floored Principal Component Regression: When Rank Selection Alone Is Insufficient for...',
+          description: "",
+          section: "News",},{id: "news-new-preprint-beyond-negative-ridge-endpoints-mixed-sign-spectral-regularization-via-negative-shifted-gradient-descent-https-arxiv-org-abs-2607-22474",
+          title: 'New preprint: [Beyond Negative-Ridge Endpoints: Mixed-Sign Spectral Regularization via Negative-Shifted Gradient Descent](https://arxiv.org/abs/2607.22474).',
+          description: "",
+          section: "News",},{id: "news-new-blog-post-shrinkage-is-not-a-universal-law-post-url-2026-08-06-shrinkage-is-not-a-universal-law-when-expansion-rather-than-shrinkage-is-the-right-correction-in-overparameterized-prediction",
+          title: 'New blog post: [Shrinkage Is Not a Universal Law]({% post_url 2026-08-06-shrinkage-is-not-a-universal-law %}) —...',
+          description: "",
+          section: "News",},{id: "news-new-blog-post-the-spectrum-was-known-to-be-biased-why-did-pcr-keep-inverting-it-post-url-2026-08-07-de-floored-pcr-de-floored-pcr-and-correcting-the-spectral-floor-before-inversion",
+          title: 'New blog post: [The Spectrum Was Known to Be Biased. Why Did PCR...',
+          description: "",
+          section: "News",},{id: "news-new-blog-post-what-is-negative-shifted-gradient-descent-when-the-useful-estimator-is-not-an-endpoint-post-url-2026-08-13-what-is-negative-shifted-gradient-descent-how-a-finite-time-signed-path-passes-smoothly-through-the-would-be-endpoint-pole-and-creates-head-anti-shrinkage-with-controlled-lower-spectrum-exposure",
+          title: 'New blog post: [What Is Negative-Shifted Gradient Descent—When the Useful Estimator Is Not...',
+          description: "",
+          section: "News",},{id: "news-our-lab-has-been-approved-to-join-anthropic-39-s-claude-team-plan-for-scientists-https-www-anthropic-com-news-expanding-support-for-scientists-thank-you-to-anthropic-for-supporting-our-research",
+          title: 'Our lab has been approved to join Anthropic&amp;#39;s [Claude Team plan for Scientists](https://www.anthropic.com/news/expanding-support-for-scientists)....',
+          description: "",
+          section: "News",},{id: "news-welcome-ira-to-our-research-group",
+          title: 'Welcome **Ira** to our research group!',
+          description: "",
+          section: "News",},{id: "news-our-paper-when-does-subspace-direction-matter-for-lora-regime-analysis-of-the-magnitude-principle-in-few-shot-adaptation-has-been-accepted-to-neurips-2026-congratulations-to-nischal-https-nischal1011-github-io",
+          title: 'Our paper When Does Subspace Direction Matter for LoRA? Regime Analysis of the...',
+          description: "",
+          section: "News",},{id: "news-i-gave-a-colloquium-talk-in-the-department-of-statistics-at-the-university-of-virginia-https-statistics-as-virginia-edu-scheduled-colloquia",
+          title: 'I gave a colloquium talk in the [Department of Statistics at the University...',
+          description: "",
+          section: "News",},{id: "news-i-was-recognized-as-a-top-reviewer-for-neurips-2026",
+          title: 'I was recognized as a **Top Reviewer for NeurIPS 2026**.',
+          description: "",
+          section: "News",},{id: "news-our-paper-auditing-recall-of-named-entity-recognition-systems-via-representative-sentence-sampling-https-arxiv-org-abs-2612-25443-was-accepted-to-aaai-2027-congratulations-to-nischal-https-nischal1011-github-io",
+          title: 'Our paper “[Auditing Recall of Named Entity Recognition Systems via Representative Sentence Sampling](https://arxiv.org/abs/2612.25443)”...',
+          description: "",
+          section: "News",},{id: "news-i-gave-a-virtual-talk-on-mixed-sign-spectral-regularization-via-negative-shifted-gradient-descent-research-negative-shifted-highlight-at-cfe-cmstatistics-2026",
+          title: 'I gave a virtual talk on [mixed-sign spectral regularization via negative-shifted gradient descent](/research/#negative-shifted-highlight)...',
+          description: "",
+          section: "News",},{id: "news-our-paper-finite-time-hessian-sketching-below-the-effective-dimension-threshold-https-arxiv-org-abs-2612-31865-was-accepted-to-iclr-2027-congratulations-to-my-students-nischal-https-nischal1011-github-io-and-ira",
+          title: 'Our paper “[Finite-Time Hessian Sketching Below the Effective-Dimension Threshold](https://arxiv.org/abs/2612.31865)” was accepted to **ICLR...',
+          description: "",
+          section: "News",},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://pengzhaostat.github.io/assets/pdf/Peng_Zhao_CV.pdf", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/pengzhaostat", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/peng-zhao-289098111", "_blank");
+        },
+      },{
+        id: 'social-x_profile',
+        title: 'X_profile',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://x.com/PengZhao1155881", "_blank");
+        },
+      },{
+        id: 'social-alphaxiv',
+        title: 'Alphaxiv',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.alphaxiv.org/@peng-zhao-2", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0001-7043-0389", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=eZD-yZUAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
