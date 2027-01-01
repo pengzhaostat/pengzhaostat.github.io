@@ -40,7 +40,7 @@ In our new paper, _Improving Eigenvalue Estimates from Randomized Nyström Sketc
 <figure class="blog-figure">
   <picture>
     <source media="(max-width: 560px)" srcset="{{ '/assets/img/corrected-nystrom-typical-mobile.png' | relative_url }}">
-    <img src="{{ '/assets/img/corrected-nystrom-typical.png' | relative_url }}" alt="Ordinary Nyström falls from 88 to 38 percent of the true eigenvalues. Both corrections stay close to them." width="2280" height="825" loading="lazy">
+    <img src="{{ '/assets/img/corrected-nystrom-typical.png' | relative_url }}" alt="Ordinary Nyström falls from 88 to 38 percent of the true eigenvalues." width="2280" height="825" loading="lazy">
   </picture>
   <figcaption><strong>Figure 1. Twenty leading eigenvalues of a Gaussian kernel matrix of order 5,000 from one pass with 48 columns.</strong> (a) Means over 64 random starts for ordinary Nyström and the size-matched equation. (b) Means divided by the true eigenvalues, with the 5th to 95th percentile range.</figcaption>
 </figure>
@@ -54,7 +54,7 @@ In our new paper, _Improving Eigenvalue Estimates from Randomized Nyström Sketc
 <figure class="blog-figure">
   <picture>
     <source media="(max-width: 560px)" srcset="{{ '/assets/img/corrected-nystrom-hidden-row-mobile.png' | relative_url }}">
-    <img src="{{ '/assets/img/corrected-nystrom-hidden-row.png' | relative_url }}" alt="Nyström values without and with row 1. The row adds one value and leaves the others almost unchanged." width="2280" height="675" loading="lazy">
+    <img src="{{ '/assets/img/corrected-nystrom-hidden-row.png' | relative_url }}" alt="Row 1 adds one Nyström value and hardly moves the others." width="2280" height="675" loading="lazy">
   </picture>
   <figcaption><strong>Figure 2. Delete row 1 and put it back.</strong> (a) The first rows of the random start in the eigenbasis. Darker cells have larger absolute values. (b) Nyström values of one sketch of the matrix in Figure 1, without and with the hidden row.</figcaption>
 </figure>
@@ -84,7 +84,7 @@ In our new paper, _Improving Eigenvalue Estimates from Randomized Nyström Sketc
 <figure class="blog-figure">
   <picture>
     <source media="(max-width: 560px)" srcset="{{ '/assets/img/corrected-nystrom-equation-mobile.png' | relative_url }}">
-    <img src="{{ '/assets/img/corrected-nystrom-equation.png' | relative_url }}" alt="The unit equation for one sketch, and estimates of the largest eigenvalue from 64 sketches." width="2280" height="795" loading="lazy">
+    <img src="{{ '/assets/img/corrected-nystrom-equation.png' | relative_url }}" alt="Unit equation for one sketch, and estimates from 64 sketches." width="2280" height="795" loading="lazy">
   </picture>
   <figcaption><strong>Figure 3. The largest eigenvalue of the matrix in Figure 1.</strong> (a) Left side of the equation for one sketch. The dashed curve uses the exact quadratic form and reaches one at the true eigenvalue. The black segment is the deficit, and the blue segment is the error that remains. (b) Each mark is one sketch, and the bars show the means.</figcaption>
 </figure>
